@@ -174,7 +174,7 @@ def test_why_notebooks_ship_as_downloads_not_pages():
                          text=True, check=True, timeout=60).stdout
     inputs = {str(Path(f).relative_to(SITE)) for f in json.loads(out)["files"]["input"]}
     assert not any(f.endswith(".ipynb") for f in inputs), inputs
-    assert {"index.qmd", "posts/lesson1-setup-gauss.qmd", "archive/index.qmd"} <= inputs
+    assert {"index.qmd", "posts/lesson1-setup.qmd", "archive/index.qmd"} <= inputs
     assert len(inputs) == 2 + len(ALL)
 
 

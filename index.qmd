@@ -20,7 +20,7 @@ and checking what the machine hands you.
 
 ## Courses
 
-**[Programming](posts/lesson1-setup-gauss.qmd)**:
+**[Programming](posts/lesson1-setup.qmd)**:
 talking to the computer in words,
 with the shell, Python and Lean, and an AI tutor beside you.
 

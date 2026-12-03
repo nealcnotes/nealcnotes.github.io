@@ -46,10 +46,10 @@ website:
     contents:
       - section: "Programming"
         contents:
-          - posts/lesson1-setup-gauss.qmd
+          - posts/lesson1-setup.qmd
+          - posts/lesson2-functions.qmd
+          - posts/lesson3-loops.qmd
           - posts/moneymath-how-long.qmd
-          - posts/lesson2-shell-and-hello.qmd
-          - posts/lesson3-functions.qmd
       - section: "Linear algebra"
         contents:
           - posts/linalg1-same-arrow.qmd

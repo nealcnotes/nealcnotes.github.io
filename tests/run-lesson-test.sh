@@ -9,7 +9,7 @@ set -euo pipefail
 # ionice is useless here: the NVMe uses the `none` scheduler.
 [ "$(nice)" -ge 19 ] || exec nice -n 19 "$0" "$@"
 here=$(CDPATH= cd "$(dirname "$0")" && pwd)  # CDPATH makes cd echo the dir
-lesson=${1:-$here/../posts/lesson1-setup-gauss.qmd}
+lesson=${1:-$here/../posts/lesson1-setup.qmd}
 img=wsl-ubuntu:26.04.1
 url=https://releases.ubuntu.com/resolute/ubuntu-26.04.1-wsl-amd64.wsl
 pm() { podman --storage-driver vfs "$@"; }  # x280 is btrfs: no rootless overlay

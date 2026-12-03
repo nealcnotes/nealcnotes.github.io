@@ -1,4 +1,4 @@
-"""Lesson 1's nvim steps, typed into a clean nvim (`--clean`: no config,
+"""Lesson 3's nvim steps, typed into a clean nvim (`--clean`: no config,
 as on her fresh Ubuntu), must turn each copied program into exactly the
 next program the page shows. If the lesson's code and its steps drift
 apart, these fail.
@@ -13,7 +13,7 @@ import subprocess
 
 import pytest
 
-from test_lesson1_python import blocks
+from test_lesson3_python import blocks
 
 pytestmark = pytest.mark.skipif(not shutil.which("nvim"), reason="no nvim")
 
@@ -35,20 +35,13 @@ def type_into(tmp_path, start, keys):
     return f.read_text()
 
 
-def test_decide_becomes_parity(tmp_path):
-    keys = ["dd", "Odef parity(n):\\<Esc>",           # steps 1-2
-            "j>>j>>j>>j>>",                           # step 3
-            'kkccreturn \\"even\\"\\<Esc>',             # step 4
-            'jjccreturn \\"odd\\"\\<Esc>',
-            "Go\\<CR>\\<BS>print(7, parity(7))\\<CR>print(10, parity(10))\\<Esc>"]
-    got = type_into(tmp_path, program("n = 7", "is odd"), keys)
-    assert got == program("def parity", "print(7, parity(7))")
-
-
-def test_parity_becomes_loop(tmp_path):
-    keys = ["Gdddd", "ofor k in range(1, 6):\\<CR>print(k, k * k, parity(k))\\<Esc>"]
-    got = type_into(tmp_path, program("def parity", "print(7, parity(7))"), keys)
-    assert got == program("range(1, 6)")
+def test_square_becomes_row(tmp_path):
+    keys = [":4\\<CR>", "Ofor square in range(3):\\<Esc>",   # step 1
+            "j>>j>>j>>",                                     # step 2
+            ":6\\<CR>", "cct.forward(50)\\<Esc>",             # step 3
+            "jo\\<BS>t.penup()\\<CR>t.forward(70)\\<CR>t.pendown()\\<Esc>"]
+    got = type_into(tmp_path, program("t.forward(100)", "t.left(90)"), keys)
+    assert got == program("for square in range(3):")
 
 
 def test_gauss_becomes_invariant(tmp_path):

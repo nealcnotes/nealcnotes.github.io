@@ -17,6 +17,7 @@ next_block() {  # next_block <blockfile> <lang> : first <lang> block after it
 seed() {  # seed <file> <current blockfile> : what she'd have typed into it
   case $1 in
     hello.txt)  echo hello ;;
+    list.txt)   printf 'flour\nsugar\neggs\n' ;;  # what she types before the edit keys
     *.py)       cat "$(next_block "$2" python)" ;;  # the code shown right after
     *) echo "no seed for $1" >&2; return 1 ;;
   esac
@@ -30,6 +31,8 @@ translate() {  # translate <blockfile>
                 # base64, because fish has no heredocs
                 echo "echo $(seed "$f" "$1" | base64 -w0) | base64 -d > $f" ;;
       claude)   log "claude -> claude --version"; echo "claude --version" ;;
+      "python3 "*.py) log "$line -> fed 6"  # the servings the lesson asks about
+                echo "echo 6 | $line" ;;
       python3)  py=$(next_block "$1" python)
                 log "python3 REPL -> fed $py"; echo "python3 -q -i < $py" ;;
       *)        echo "$line" ;;
@@ -76,20 +79,10 @@ check "login shell is fish" "getent passwd $USER" "/usr/bin/fish"
 check "sudo asks no password" "sudo -n true; and echo nopw" "nopw"
 check "CLAUDE.md is in course/" "head -1 CLAUDE.md" "# Tutor mode"
 check "hello.txt says hello" "cat hello.txt" "hello"
-check "decide.py says 7 is odd" "python3 decide.py" "7 is odd"
-check "parity.py says 7 odd" "python3 parity.py | head -1" "7 odd"
-check "cp kept decide.py as it was" "python3 decide.py" "7 is odd"
-check "loop.py ends at 5 25 odd" "python3 loop.py | tail -1" "5 25 odd"
-check "gauss.py: last step, then the answer" "python3 gauss.py | tail -2 | string join ' '" "100 5050 5050"
-check "range(1, n) stops at 99" \
-  "sed 's/range(1, n + 1)/range(1, n)/' gauss.py > g99.py; python3 g99.py | tail -1" "4950"
-check "missing indent is an IndentationError" \
-  "sed 's/^ *total = total/total = total/' gauss.py > gbad.py; python3 gbad.py" "IndentationError"
+check "recipe.py: flour for 6" "echo 6 | python3 recipe.py" "Flour: 750.0 g"
+check "cp left recipe.py without sugar" "grep -c sugar recipe.py" "0"
+check "extra.py is gone" "test -e extra.py; or echo gone" "gone"
 check "claude is on fish's PATH" "command -v claude" ".local/bin/claude"
-check "check.py: all 1000 agree" "python3 check.py" "all 1000 agree"
-check "invariant.py ends at 5050" "python3 invariant.py | tail -1" "5050"
-check "a wrong step trips the assert" \
-  "sed 's/total + k$/total + k + 1/' invariant.py > ibad.py; python3 ibad.py" "AssertionError"
 echo >&2
 if (( ${#fails[@]} )); then echo "FAILED: ${fails[*]}" >&2; exit 1; fi
 echo "ALL OK" >&2
