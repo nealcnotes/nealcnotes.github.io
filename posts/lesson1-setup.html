@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-10-31">
+
+<title>Lesson 1: talking to the computer in words – nealcnotes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../posts/lesson2-functions.html" rel="next">
+<link href="../favicon-32x32.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fcc7a1606f154e4ee54e016228565702.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">nealcnotes</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Courses</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../posts/lesson1-setup.html">Programming</a></li><li class="breadcrumb-item"><a href="../posts/lesson1-setup.html">Lesson 1: talking to the computer in words</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Programming</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/lesson1-setup.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lesson 1: talking to the computer in words</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/lesson2-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2: functions, recipes with names</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/lesson3-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 3: decisions and loops</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/moneymath-how-long.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1.5 (draft): How long will the money last?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Linear algebra</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/linalg1-same-arrow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear algebra 1: same arrow, new recipe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/linalg2-only-stretches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear algebra 2: the basis where it only stretches</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/linalg3-coordinates-that-measure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear algebra 3: coordinates that measure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/linalg4-svd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear algebra 4: two orthogonal bases</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Algebra</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/trig1-point-on-circle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trigonometry 1: a point on a circle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/trig2-wave.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trigonometry 2: the wave</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/trig3-pythagoras.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trigonometry 3: sin² + cos² = 1</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../posts/lesson1-setup.html">Programming</a></li><li class="breadcrumb-item"><a href="../posts/lesson1-setup.html">Lesson 1: talking to the computer in words</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lesson 1: talking to the computer in words</h1>
+<p class="subtitle lead">Set up Linux, a tutor and Python, then a first program</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">lessons</div>
+    <div class="quarto-category">python</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">October 31, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Sessions</h2>
+   
+  <ul>
+  <li><a href="#turn-on-linux" id="toc-turn-on-linux">Turn on Linux (20 min session)</a></li>
+  <li><a href="#a-tutor-then-python" id="toc-a-tutor-then-python">A tutor, then Python (25 min session)</a></li>
+  <li><a href="#boxes-and-types" id="toc-boxes-and-types">Boxes and types (20 min session)</a></li>
+  <li><a href="#a-shell-and-an-editor" id="toc-a-shell-and-an-editor">A shell and an editor (25 min session)</a></li>
+  <li><a href="#a-first-program" id="toc-a-first-program">A first program (20 min session)</a></li>
+  </ul>
+</nav>
+<div style="max-width: 360px; margin: 0 auto;">
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="media/261101.laura-leader.mp4"></video></div>
+<p><em>Laura, from my drawing of Munch’s painting (1899), made to talk with Runway Act-Two. Later in the course: how.</em></p>
+</div>
+<section id="why-are-we-doing-this" class="level2">
+<h2 class="anchored" data-anchor-id="why-are-we-doing-this">Why are we doing this?</h2>
+<p>An AI can install software, add up numbers and write proofs faster than either of us ever will. So why learn any of it?</p>
+<p>For the same reason people learned pure math long before anyone needed it. Almost nobody uses calculus at work. What it built was the ability to understand: to follow an argument, see why it holds, and notice when it doesn’t.</p>
+<p>That’s the point of this course: not to get the computer to do things, but to <strong>understand what it did, and why</strong>, well enough to catch it when it’s wrong.</p>
+<p>To check your understanding as you go, guess what each command will do before you run it. When the computer surprises you, that’s the interesting part: guess why, in your own words, check with Claude, and ask your teacher for help.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>How to use this page
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This lesson is five short sessions, each one sitting of 15 to 30 minutes: setting up Linux, a tutor and Python, a shell and an editor, and at the end your first program. Do one session, stop whenever you like, and come back: the list of sessions at the top of the page shows where you are and takes you back there.</p>
+<p>Each grey box has a copy button in its top right corner. Paste into the terminal with Ctrl+Shift+V and press Enter. Read the sentence above each box <em>before</em> you run it.</p>
+</div>
+</div>
+</section>
+<section id="turn-on-linux" class="level1">
+<h1>Turn on Linux (20 min session)</h1>
+<section id="turn-on-linux-wsl" class="level2">
+<h2 class="anchored" data-anchor-id="turn-on-linux-wsl">Turn on Linux (WSL)</h2>
+<p>Underneath the windows and buttons, a computer works with text. A <strong>terminal</strong> is a window where you talk to it in words. We’ll use <strong>Linux</strong>, running inside Windows (that’s <strong>WSL</strong>, Windows Subsystem for Linux).</p>
+<ol start="0" type="1">
+<li>Shrink this browser window to about half the page</li>
+<li>Click the 4 blue square logo which is called Start and type <strong>PowerShell</strong>.</li>
+<li>Right-click <strong>Windows PowerShell</strong>, choose <strong>Run as administrator</strong>, and click Yes.</li>
+<li>Paste this and press Enter:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">--</span>install ubuntu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>When it says so, <strong>restart the computer</strong>. When the computer comes back up, again click the windows button, and run Ubuntu, or if it’s not there, terminal, then wsl. A window called <strong>Ubuntu</strong> (our kind of Linux) then opens and asks you to make up a <strong>username</strong> (short, lowercase, no spaces) and a <strong>password</strong>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>The password is invisible
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When you type it, <em>nothing appears</em>, not even dots. That’s normal. Type it anyway and press Enter.</p>
+</div>
+</div>
+<p>From now on, open <strong>Terminal</strong> from the Start menu and pick <strong>Ubuntu</strong> from the ▾ menu next to the tabs.</p>
+</section>
+<section id="look-around" class="level2">
+<h2 class="anchored" data-anchor-id="look-around">Look around</h2>
+<p>The line ending in <code>$</code> is the <strong>prompt</strong>: the computer waiting for you.</p>
+<p>Linux has directories, which are also called folders. When you work with Linux, you’re in a working directory, and you can have Linux print your working directory:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>pwd</code> prints where you are, something like <code>/home/anna</code>: your <strong>home folder</strong>, written as a <strong>path</strong> (folders inside folders, separated by <code>/</code>).</p>
+<p>To list what’s in the folder, type:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You’ll see a lot of files there. However, you’ll want to keep your files for this course organized, so you’ll make a directory:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> course</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> course</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Before the last line, guess what <code>pwd</code> will print now. (<code>mkdir</code> makes a folder, <code>cd</code> goes into one, <code>cd ..</code> goes up a level.)</p>
+</section>
+<section id="stop-the-password-questions" class="level2">
+<h2 class="anchored" data-anchor-id="stop-the-password-questions">Stop the password questions</h2>
+<p>Commands starting with <code>sudo</code> run as the administrator, and Linux asks for your password each time. The Windows login already protects this computer, so we tell Linux to stop asking:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$USER</span><span class="st"> ALL=(ALL) NOPASSWD:ALL"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/sudoers.d/<span class="va">$USER</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chmod 0440 /etc/sudoers.d/<span class="va">$USER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="a-tutor-then-python" class="level1">
+<h1>A tutor, then Python (25 min session)</h1>
+<section id="your-tutor-claude-code" class="level2">
+<h2 class="anchored" data-anchor-id="your-tutor-claude-code">Your tutor: Claude Code</h2>
+<p><strong>Claude</strong> is an AI, a <strong>language model</strong>: it learned from a huge amount of text to predict what words come next. That turns out to be enough to explain things and write code. It also makes Claude <em>very good at sounding right</em>. Usually it is right. Sometimes it isn’t, and it can’t always tell. That’s why you check.</p>
+<p><strong>Claude Code</strong> lets you talk to Claude in the terminal. You’ll need a Claude account.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://claude.ai/install.sh <span class="kw">|</span> <span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>curl</code> downloads the installer, and <code>| bash</code> runs it (the <code>|</code>, a <em>pipe</em>, sends one command’s output into the next).</p>
+<p>Claude could do this whole course by itself. That’s why we tell it not to. This box writes a file called <code>CLAUDE.md</code>: standing instructions Claude reads every time it starts in this folder.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> ~/course/CLAUDE.md <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="st"># Tutor mode</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="st">I'm a beginner learning to program, and above all to reason.</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="st">The point is that I work things out myself.</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="st">You're my tutor, not the one doing the work.</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="st">- Never write the code for my exercises,</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="st">  and don't run commands or edit files for me.</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="st">  If you solve it, the lesson is lost.</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="st">- If I paste an error message, explain in plain words</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="st">  what it means and where to look. One hint, not the fix.</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="st">- If I ask what a command does, explain it simply,</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="st">  then ask me to predict what will happen before I run it.</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="st">- Ask me "why?" often, and look for the hole</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="st">  in my explanations.</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="st">- If I ask how you work, or why AI gets things wrong,</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="st">  explain honestly and simply. That's part of the course.</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="st">- Allowed: if I ask for code *to referee*</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="st">  (with a hidden bug for me to find), write it.</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="st">- Keep answers short. Use everyday words.</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Press <strong>Alt+Shift+D</strong> to split the window into two panes. In the <strong>right</strong> pane, start Claude:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/course</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first time, it opens a browser to log in. Claude asks before it does anything on your computer: say no unless you understand what it’s asking.</p>
+<p>Try two questions: <em>“What did the <code>cat &gt; CLAUDE.md</code> command I just ran do?”</em> and <em>“When are you most likely to be wrong?”</em></p>
+<p>From now on: <strong>left pane, you work. Right pane, you ask.</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Asking well
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Claude only knows what you tell it. A good question says <strong>what you did</strong>, <strong>what happened</strong>, and <strong>what you think</strong>: <em>“I typed <code>7 / 0</code> into Python and got this error: (paste). I think it means you can’t divide by nothing. Am I right?”</em> Errors are normal. Read each one yourself first and guess, then paste it with your guess. Fixing it is your job.</p>
+</div>
+</div>
+</section>
+<section id="python" class="level2">
+<h2 class="anchored" data-anchor-id="python">Python</h2>
+<p>In the <strong>left</strong> pane:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The prompt changes to <code>&gt;&gt;&gt;</code>: you’re talking to Python now. Guess each answer before pressing Enter:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="op">+</span> <span class="dv">2</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dv">7</span> <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="dv">7</span> <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="dv">7</span> <span class="op">%</span> <span class="dv">2</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="op">**</span> <span class="dv">10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>/</code> divides. <code>//</code> says how many <em>whole</em> times 2 goes into 7, and <code>%</code> says what’s left over: 7 is 3 twos and 1 more. <code>**</code> is a power: 2 times itself 10 times.</p>
+<p>To check your understanding: what are <code>17 // 5</code> and <code>17 % 5</code>? Decide, then type them. (They’re 3 and 2, because 17 is 3 fives and 2 more.)</p>
+</section>
+<section id="your-first-error" class="level2">
+<h2 class="anchored" data-anchor-id="your-first-error">Your first error</h2>
+<p>Now ask for something impossible:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dv">7</span> <span class="op">/</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Python answers with several lines in a pile. Read the <strong>last</strong> line first: it names the problem. Guess what it means, in your own words, then paste the whole thing to Claude, in the right pane, with your guess, as in <em>Asking well</em> above.</p>
+<p>Notice that the <code>&gt;&gt;&gt;</code> came back: an error stops one line, not Python. Leave Python with <strong>Ctrl+D</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Try it yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A recipe makes cookies in trays of 12. You have 40 cookies’ worth of dough. Use <code>//</code> and <code>%</code> to say how many full trays you can bake, and how many cookies are left over. Guess first.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="boxes-and-types" class="level1">
+<h1>Boxes and types (20 min session)</h1>
+<section id="boxes" class="level2">
+<h2 class="anchored" data-anchor-id="boxes">Boxes</h2>
+<p>Start Python again in the left pane, and <strong>predict</strong> each line before pressing Enter:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>x</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> x <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>x</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">==</span> <span class="dv">6</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">==</span> <span class="dv">7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>x = 5</code> makes a box called <code>x</code> and puts 5 in it. <code>x + 1</code> works out an answer but leaves the box alone.</p>
+<p>In maths, <code>x = x + 1</code> is nonsense. In Python, <code>=</code> means <strong>“work out the right side, then put it in the box on the left”</strong>.</p>
+<p><code>==</code> <em>asks</em> whether two things are equal, and the answer is <code>True</code> or <code>False</code>. One <code>=</code> stores, two <code>==</code> ask. Mixing them up is one of the most common mistakes in programming.</p>
+</section>
+<section id="three-kinds-of-value" class="level2">
+<h2 class="anchored" data-anchor-id="three-kinds-of-value">Three kinds of value</h2>
+<p>Every value has a <strong>type</strong>, and <code>type()</code> tells you which. Guess each answer, then press Enter:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(<span class="dv">7</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(<span class="dv">7</span> <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(<span class="st">"7"</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">"3"</span> <span class="op">+</span> <span class="st">"4"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">"3.5"</span> <span class="op">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>int</code> is a whole number: <code>7</code>.</li>
+<li><code>float</code> is a number with a decimal point: <code>3.5</code>. <code>/</code> always gives a float, even for <code>8 / 2</code>.</li>
+<li><code>str</code> (a <em>string</em>) is text, in quotes: <code>"7"</code> is the character 7, not the number.</li>
+</ul>
+<p>So <code>"3" + "4"</code> joins two pieces of text: <code>'34'</code>. And <code>"3.5" + 1</code> stops with an error, because Python won’t guess whether you meant text or a number. Read the error’s last line and say what it means.</p>
+<p>To turn text into a number, say which kind you want:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">float</span>(<span class="st">"3.5"</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">int</span>(<span class="st">"3"</span>) <span class="op">+</span> <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="questions-input" class="level2">
+<h2 class="anchored" data-anchor-id="questions-input">Questions: input</h2>
+<p><code>input()</code> asks the person at the keyboard, waits for Enter, and hands back what they typed. Type 6 when it asks:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>servings <span class="op">=</span> <span class="bu">input</span>(<span class="st">"How many servings? "</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>servings <span class="op">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Did you expect <code>12</code>? Decide why it isn’t, before you read on.</p>
+<p><code>input()</code> always hands back text, even when you type digits. <code>"6" * 2</code> is the text twice: <code>'66'</code>. To get a number, wrap it in <code>int()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">int</span>(servings)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>n <span class="op">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sentences-with-values-in-them-f-strings" class="level2">
+<h2 class="anchored" data-anchor-id="sentences-with-values-in-them-f-strings">Sentences with values in them: f-strings</h2>
+<p>A recipe for 2 needs 250 g of flour, so 125 g a serving. Put the answer in a sentence:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> servings need </span><span class="sc">{</span>n <span class="op">*</span> <span class="dv">125</span><span class="sc">}</span><span class="ss"> g of flour"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>f</code> before the quote makes an <strong>f-string</strong>: anything in <code>{ }</code> is worked out, and its value goes into the text. Leave Python with Ctrl+D.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Try it yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In <code>python3</code>, ask for a number of cookies with <code>input()</code>, and print a sentence saying how many trays of 12 that fills. Guess what happens if you forget <code>int()</code>, then try it.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="a-shell-and-an-editor" class="level1">
+<h1>A shell and an editor (25 min session)</h1>
+<section id="a-friendlier-shell-fish" class="level2">
+<h2 class="anchored" data-anchor-id="a-friendlier-shell-fish">A friendlier shell: fish</h2>
+<p>The program that reads what you type is the <strong>shell</strong>. Ubuntu’s is <code>bash</code>. We’ll use <strong>fish</strong>, which helps you type less. Ask Claude what <code>chsh</code> does, and <strong>predict</strong> what will change, and when:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt install <span class="at">-y</span> fish</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chsh <span class="at">-s</span> /usr/bin/fish <span class="va">$USER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(<code>apt</code> installs software.) Close the left pane (<code>exit</code>) and open a new one with Alt+Shift+D. Was your prediction right?</p>
+<p>Fish suggests the rest of a command in grey from what you typed before (→ accepts it), and Tab finishes names. ↑ brings back earlier commands.</p>
+<p>Fish doesn’t know yet where Claude was installed. Tell it once, in fish’s settings file, <code>config.fish</code> (<code>&gt;&gt;</code> adds a line to the end of a file):</p>
+<pre class="fish"><code>echo 'set -gx PATH ~/.local/bin $PATH' &gt;&gt; ~/.config/fish/config.fish</code></pre>
+<p>Close this pane (<code>exit</code>) and open a new one with Alt+Shift+D: fish reads <code>config.fish</code> each time it starts.</p>
+<p>To check your understanding (ask Claude if you’re stuck): what is a “path”, and why did bash find Claude but fish didn’t?</p>
+</section>
+<section id="an-editor-nvim" class="level2">
+<h2 class="anchored" data-anchor-id="an-editor-nvim">An editor: nvim</h2>
+<p>To write programs we need a text <strong>editor</strong>. <strong>nvim</strong> runs inside the terminal. This also installs <code>python3-tk</code>, the window library lesson 3’s drawings use, so nothing else needs installing later:</p>
+<pre class="fish"><code>sudo apt install -y neovim python3-tk
+cd ~/course
+nvim hello.txt</code></pre>
+<p>nvim has two <strong>modes</strong>, and most nvim confusion is forgetting which one you’re in:</p>
+<ul>
+<li><strong>Normal mode</strong>, where it starts: every key is a <em>command</em>. <code>x</code> deletes a letter, <code>u</code> undoes. Type a word here and each letter does something, usually something strange.</li>
+<li><strong>Insert mode</strong>: keys type letters, like any other editor. The bottom line says <code>-- INSERT --</code>.</li>
+</ul>
+<p><code>i</code> goes from normal to insert; <code>Esc</code> goes back. Why two modes? So every key can be a command without holding Ctrl. When in doubt, press <code>Esc</code>: it always lands you in normal mode, and a second press does no harm.</p>
+<p>Here are all the keys this course uses. You won’t remember them; keep this card open beside you. Every edit later in the course says which keys it needs.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Press</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>i</code></td>
+<td>start typing (insert mode)</td>
+</tr>
+<tr class="even">
+<td><code>Esc</code></td>
+<td>stop typing (back to normal mode)</td>
+</tr>
+<tr class="odd">
+<td>Backspace</td>
+<td>delete the letter before the cursor (insert mode)</td>
+</tr>
+<tr class="even">
+<td><code>:wq</code> Enter</td>
+<td>save and quit</td>
+</tr>
+<tr class="odd">
+<td><code>:q!</code> Enter</td>
+<td>quit <em>without</em> saving</td>
+</tr>
+<tr class="even">
+<td>arrow keys</td>
+<td>move around</td>
+</tr>
+<tr class="odd">
+<td><code>:5</code> Enter</td>
+<td>jump to line 5 (any number)</td>
+</tr>
+<tr class="even">
+<td><code>G</code></td>
+<td>jump to the last line</td>
+</tr>
+<tr class="odd">
+<td><code>x</code></td>
+<td>delete the letter under the cursor</td>
+</tr>
+<tr class="even">
+<td><code>dd</code></td>
+<td>delete the whole line</td>
+</tr>
+<tr class="odd">
+<td><code>u</code></td>
+<td>undo (press again to undo more)</td>
+</tr>
+<tr class="even">
+<td><code>o</code></td>
+<td>open a new line <em>below</em>, and start typing</td>
+</tr>
+<tr class="odd">
+<td><code>O</code></td>
+<td>open a new line <em>above</em>, and start typing</td>
+</tr>
+<tr class="even">
+<td><code>cc</code></td>
+<td>retype the whole line (its indent stays)</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;&gt;</code></td>
+<td>indent the line (4 spaces, in a <code>.py</code> file)</td>
+</tr>
+<tr class="even">
+<td><code>:Tutor</code> Enter</td>
+<td>nvim’s own lesson, for more</td>
+</tr>
+</tbody>
+</table>
+<p>Every key except Backspace is pressed in normal mode.</p>
+<p>Press <code>i</code>, type <code>hello</code>, press <code>Esc</code>, type <code>:wq</code>, press Enter. What will this print?</p>
+<pre class="fish"><code>cat hello.txt</code></pre>
+<p>Try fixing things: <code>nvim hello.txt</code>, press <code>x</code>. Which letter goes? Then <code>u</code> to bring it back. Still in normal mode, type <code>ox</code>. Does <code>x</code> delete a letter again? Decide before you read on.</p>
+<p><code>o</code> is a command too: open a new line below and switch to insert mode. So the <code>x</code> after it is just a letter, on a new line. <code>Esc</code>, then <code>u</code> until it’s <code>hello</code> again, and <code>:wq</code>.</p>
+<p>Stuck in nvim? Press <code>Esc</code> a few times, then <code>:q!</code>.</p>
+</section>
+<section id="a-shopping-list-edited" class="level2">
+<h2 class="anchored" data-anchor-id="a-shopping-list-edited">A shopping list, edited</h2>
+<p>The line keys matter most once a file exists. Make a list:</p>
+<pre class="fish"><code>nvim list.txt</code></pre>
+<p>Press <code>i</code> and type three lines, <code>flour</code>, <code>sugar</code> and <code>eggs</code>, with Enter between them. Then <code>Esc</code>, and:</p>
+<ol type="1">
+<li><code>G</code>, then <code>O</code>, type <code>butter</code>, <code>Esc</code>.</li>
+<li><code>:1</code> Enter, then <code>dd</code>.</li>
+<li><code>:2</code> Enter, then <code>cc</code>, type <code>milk</code>, <code>Esc</code>.</li>
+<li><code>&gt;&gt;</code>, then <code>:wq</code> Enter.</li>
+</ol>
+<p>Before you run the next box, write down exactly what the file says now, line by line.</p>
+<pre class="fish"><code>cat list.txt</code></pre>
+<p>It says <code>sugar</code>, then <code>milk</code> pushed to the right, then <code>eggs</code>. If yours differs, find the step where your picture and nvim’s parted. That’s how you’ll read programs, too: one step at a time.</p>
+<hr>
+</section>
+</section>
+<section id="a-first-program" class="level1">
+<h1>A first program (20 min session)</h1>
+<section id="save-it-run-it" class="level2">
+<h2 class="anchored" data-anchor-id="save-it-run-it">Save it, run it</h2>
+<p>At the <code>&gt;&gt;&gt;</code> prompt, everything you type is gone when you leave. A <strong>program</strong> is the same lines, saved in a file, so they run again whenever you like.</p>
+<pre class="fish"><code>cd ~/course
+nvim recipe.py</code></pre>
+<p>Type this in (<code>i</code> first, <code>Esc</code> and <code>:wq</code> at the end):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>servings <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"How many servings? "</span>))</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>flour <span class="op">=</span> <span class="dv">250</span> <span class="op">*</span> servings <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flour: </span><span class="sc">{</span>flour<span class="sc">}</span><span class="ss"> g"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The recipe is written for 2 servings and needs 250 g of flour. <code>int(input(...))</code> asks, and turns the answer into a number at once: whatever <code>input</code> hands back goes straight into <code>int</code>.</p>
+<p>What will it print if you type 6? Decide, then run it:</p>
+<pre class="fish"><code>python3 recipe.py</code></pre>
+<p>Did you predict <code>750.0</code>, with the <code>.0</code>? (<code>/</code> always gives a float.)</p>
+</section>
+<section id="an-error-with-a-line-number" class="level2">
+<h2 class="anchored" data-anchor-id="an-error-with-a-line-number">An error with a line number</h2>
+<p>Make a typo on purpose: change <code>print</code> to <code>prin</code> (<code>nvim recipe.py</code>, <code>:3</code> Enter, arrow onto the <code>t</code>, <code>x</code>, <code>:wq</code> Enter). Run it again and type 6.</p>
+<p>Read the error from the bottom up: the last line says what went wrong, and a few lines up, <code>line 3</code> says where. Python ran lines 1 and 2, asked you the question, and stopped only when it reached the typo. Fix it (<code>:3</code> Enter, arrow onto the <code>(</code>, <code>i</code>, type <code>t</code>, <code>Esc</code>, <code>:wq</code> Enter), and run it once more.</p>
+</section>
+<section id="copy-before-you-change-cp" class="level2">
+<h2 class="anchored" data-anchor-id="copy-before-you-change-cp">Copy before you change: cp</h2>
+<p>Your next program grows out of <code>recipe.py</code>. Don’t change <code>recipe.py</code> itself; copy it:</p>
+<pre class="fish"><code>cp recipe.py recipe2.py
+ls</code></pre>
+<p><code>cp</code> copies a file: first what to copy, then the new name. Now there are two, and <code>recipe.py</code> still works whatever you do to <code>recipe2.py</code>. Every program from here on starts as a copy of the last one.</p>
+<p>To check your understanding: what would <code>cp recipe2.py recipe.py</code> do? Decide before you read on.</p>
+<p>It would copy <code>recipe2.py</code> <em>over</em> <code>recipe.py</code>. <code>cp</code> doesn’t ask: the old <code>recipe.py</code> would be gone, with no undo. First name: what you have. Second name: what you’re making.</p>
+<p>Now add sugar to the copy (<code>nvim recipe2.py</code>, <code>G</code>, <code>o</code>, type the two new lines, <code>Esc</code>, <code>:wq</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>servings <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"How many servings? "</span>))</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>flour <span class="op">=</span> <span class="dv">250</span> <span class="op">*</span> servings <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flour: </span><span class="sc">{</span>flour<span class="sc">}</span><span class="ss"> g"</span>)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>sugar <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> servings <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Sugar: </span><span class="sc">{</span>sugar<span class="sc">}</span><span class="ss"> g"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Predict both lines for 6 servings, then run it:</p>
+<pre class="fish"><code>python3 recipe2.py</code></pre>
+<p>Look at the two lines that work out an amount. What’s the same in both? Lesson 2 gives that part a name.</p>
+</section>
+<section id="aside-mv-and-rm" class="level2">
+<h2 class="anchored" data-anchor-id="aside-mv-and-rm">Aside: <code>mv</code> and <code>rm</code></h2>
+<p>Two more file commands finish the set. <code>mv</code> renames a file; <code>rm</code> removes one. Predict what <code>ls</code> shows, then run it:</p>
+<pre class="fish"><code>cp recipe2.py spare.py
+mv spare.py extra.py
+ls</code></pre>
+<pre class="fish"><code>rm extra.py
+ls</code></pre>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span><code>rm</code> is permanent
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>mv</code> replaces a file that already has the new name, without asking. <code>rm</code> removes a file with no trash and no <code>u</code>. Read the name twice before you press Enter.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Try it yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Copy <code>recipe2.py</code> to <code>cookies.py</code>, and change the copy to ask how many cookies you want, then print how many full trays of 12 that is, and how many are left over.</p>
+</div>
+</div>
+</section>
+<section id="on-paper" class="level2">
+<h2 class="anchored" data-anchor-id="on-paper">On paper</h2>
+<p>Answer without running it, then check: what does <code>print(7 // 2 + 7 % 2)</code> print?</p>
+</section>
+<section id="what-we-did-today" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-did-today">What we did today</h2>
+<ul>
+<li>Set up Linux, with Claude as a tutor, plus fish, nvim and Python.</li>
+<li>Met Python’s numbers, text and types, and your first errors.</li>
+<li>Wrote a program, saved it, ran it, and copied it before changing it.</li>
+</ul>
+<p>The computer did the arithmetic. You predicted it first.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nealcnotes\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../posts/lesson2-functions.html" class="pagination-link" aria-label="Lesson 2: functions, recipes with names">
+        <span class="nav-page-text">Lesson 2: functions, recipes with names</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="../archive/">Archive</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>videojs(video_shortcode_videojs_video1);</script>
+
+
+
+
+</body></html>

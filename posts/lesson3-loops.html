@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-03">
+
+<title>Lesson 3: decisions and loops – nealcnotes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../posts/moneymath-how-long.html" rel="next">
+<link href="../posts/lesson2-functions.html" rel="prev">
+<link href="../favicon-32x32.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fcc7a1606f154e4ee54e016228565702.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">nealcnotes</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Courses</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../posts/lesson1-setup.html">Programming</a></li><li class="breadcrumb-item"><a href="../posts/lesson3-loops.html">Lesson 3: decisions and loops</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Programming</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/lesson1-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1: talking to the computer in words</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/lesson2-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2: functions, recipes with names</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/lesson3-loops.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lesson 3: decisions and loops</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/moneymath-how-long.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1.5 (draft): How long will the money last?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Linear algebra</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/linalg1-same-arrow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear algebra 1: same arrow, new recipe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/linalg2-only-stretches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear algebra 2: the basis where it only stretches</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/linalg3-coordinates-that-measure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear algebra 3: coordinates that measure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/linalg4-svd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear algebra 4: two orthogonal bases</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Algebra</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/trig1-point-on-circle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trigonometry 1: a point on a circle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/trig2-wave.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trigonometry 2: the wave</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/trig3-pythagoras.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trigonometry 3: sin² + cos² = 1</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../posts/lesson1-setup.html">Programming</a></li><li class="breadcrumb-item"><a href="../posts/lesson3-loops.html">Lesson 3: decisions and loops</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lesson 3: decisions and loops</h1>
+<p class="subtitle lead">if, for, a turtle that draws, and Gauss’s sum checked and proved</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">lessons</div>
+    <div class="quarto-category">python</div>
+    <div class="quarto-category">ai</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 3, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Sessions</h2>
+   
+  <ul>
+  <li><a href="#decisions" id="toc-decisions">Decisions (20 min session)</a></li>
+  <li><a href="#turtle" id="toc-turtle">Turtle: loops you can see (25 min session)</a></li>
+  <li><a href="#add-1-to-100" id="toc-add-1-to-100">Add 1 to 100 (20 min session)</a></li>
+  <li><a href="#gauss-trick-checked" id="toc-gauss-trick-checked">Gauss’s trick, checked (25 min session)</a></li>
+  <li><a href="#a-thousand-checks-then-a-proof" id="toc-a-thousand-checks-then-a-proof">A thousand checks, then a proof (25 min session)</a></li>
+  </ul>
+</nav>
+<div style="max-width: 360px; margin: 0 auto;">
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="media/261107.lesson2-runway.mp4"></video></div>
+<p><em>My drawing, made to talk with Runway Act-Two. Later in the course: how.</em></p>
+</div>
+<p>Lesson 2 gave you functions: <code>def</code>, <code>return</code>, <code>True</code> and <code>False</code>, <code>assert</code>, and <code>ask</code>. This lesson lets a program choose (<code>if</code>) and repeat (<code>for</code>). What is new: <code>if</code>, <code>else</code>, <code>elif</code>, <code>and</code>, <code>or</code>, <code>not</code>, indentation as blocks, <code>for</code> and <code>range</code>, a loop inside a loop, turtle drawing, <code>+=</code>, and a check inside a loop that turns into a proof.</p>
+<section id="decisions" class="level1">
+<h1>Decisions (20 min session)</h1>
+<p>Left pane, you work. Right pane, Claude is your tutor.</p>
+<section id="if-and-else" class="level2">
+<h2 class="anchored" data-anchor-id="if-and-else">if and else</h2>
+<pre class="fish"><code>cd ~/course
+nvim parity.py</code></pre>
+<p>Type this in (<code>i</code> first, <code>Esc</code> and <code>:wq</code> at the end). nvim indents after each <code>:</code> for you, and after a <code>return</code> it steps back out one block. After <code>return "odd"</code>, press Enter twice and Backspace once: the <code>assert</code> is outside the function, two blocks out.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parity(n):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"even"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"odd"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> parity(<span class="dv">7</span>) <span class="op">==</span> <span class="st">"odd"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span>, parity(<span class="dv">7</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>%</code> is the remainder: <code>7 % 2</code> is 1, so 7 is odd. <code>if</code> runs the indented lines under it when its question is <code>True</code>, otherwise the lines under <code>else:</code>. What will it print? Run it:</p>
+<pre class="fish"><code>python3 parity.py</code></pre>
+</section>
+<section id="typos-python-cant-see" class="level2">
+<h2 class="anchored" data-anchor-id="typos-python-cant-see">Typos Python can’t see</h2>
+<p>Make a typo on purpose: take the quotes off <code>"even"</code> (<code>:3</code> Enter, arrow onto the first <code>"</code>, <code>x</code>, arrow onto the last <code>"</code>, <code>x</code>, <code>:wq</code> Enter). The line now says <code>return even</code>. Run it. Will Python complain? Decide before you read on.</p>
+<p>It doesn’t. 7 is odd, so line 3 never runs, and Python only notices a mistake when it gets there. Now add a test case for an even number below the first one (<code>:7</code> Enter, <code>o</code>, type <code>assert parity(10) == "even"</code>, <code>Esc</code>, <code>:wq</code> Enter) and run it again: <code>NameError: name 'even' is not defined</code>, with the line number.</p>
+<p>A program that ran once can still hide a mistake on a line it didn’t reach. A test case for each branch makes sure every line runs. Put the quotes back (<code>:3</code> Enter, <code>cc</code>, type <code>return "even"</code>, <code>Esc</code>, <code>:wq</code> Enter), and run it.</p>
+</section>
+<section id="indentation-whats-inside-what" class="level2">
+<h2 class="anchored" data-anchor-id="indentation-whats-inside-what">Indentation: what’s inside what</h2>
+<p>A line ending in <code>:</code> starts a <strong>block</strong>: the lines under it, indented 4 spaces further. The block ends at the first line that steps back out. nvim indents for you after a <code>:</code>, and steps back out one block after a <code>return</code>, but otherwise it can’t know <strong>when a block ends</strong>. That’s you, pressing Backspace, and it’s a reasoning question: does this line belong inside?</p>
+</section>
+<section id="three-cases-elif" class="level2">
+<h2 class="anchored" data-anchor-id="three-cases-elif">Three cases: elif</h2>
+<p>Frames come in three sizes. A new file:</p>
+<pre class="fish"><code>nvim sizes.py</code></pre>
+<p>Type this in (<code>i</code> first, <code>Esc</code> and <code>:wq</code> at the end). After each <code>return</code>, nvim steps back out to the <code>elif</code> or <code>else</code> for you; after <code>return "large"</code>, Enter twice and Backspace once, as in <code>parity.py</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> size(width):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> width <span class="op">&lt;</span> <span class="dv">30</span>:</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"small"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> width <span class="op">&lt;</span> <span class="dv">60</span>:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"medium"</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"large"</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(size(<span class="dv">20</span>), size(<span class="dv">45</span>), size(<span class="dv">80</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>elif</code> means “else, if”: it is asked only when the questions above it were <code>False</code>. Python takes the first case that is <code>True</code>, and no other. What will it print? Run it:</p>
+<pre class="fish"><code>python3 sizes.py</code></pre>
+<p>To check your understanding: what are <code>size(30)</code> and <code>size(60)</code>? Decide before you read on, then add them to the <code>print</code> line and check. Edges like 30 and 60 are where programs most often go wrong.</p>
+</section>
+<section id="and-or-not" class="level2">
+<h2 class="anchored" data-anchor-id="and-or-not">and, or, not</h2>
+<p>Three words combine questions. In <code>python3</code>, guess each, then Enter:</p>
+<pre class="fish"><code>python3</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> <span class="dv">40</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>w <span class="op">&gt;</span> <span class="dv">30</span> <span class="kw">and</span> w <span class="op">&lt;</span> <span class="dv">60</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>w <span class="op">&lt;</span> <span class="dv">30</span> <span class="kw">or</span> w <span class="op">&gt;</span> <span class="dv">60</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">not</span> w <span class="op">&gt;</span> <span class="dv">30</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>and</code> is <code>True</code> when both sides are; <code>or</code> when at least one is; <code>not</code> turns <code>True</code> into <code>False</code> and back. (Ctrl+D to leave.)</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Try it yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add <code>assert</code> lines to <code>sizes.py</code>, one for each of the three sizes, and one for each edge, 30 and 60. Work out each answer first.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="turtle" class="level1">
+<h1>Turtle: loops you can see (25 min session)</h1>
+<section id="for-and-range" class="level2">
+<h2 class="anchored" data-anchor-id="for-and-range">for and range</h2>
+<pre class="fish"><code>cd ~/course
+nvim loop.py</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(k)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"done"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>for</code> runs the indented line once for each <code>k</code> in <code>range(3)</code>. Write down exactly what it prints, line by line, then run it:</p>
+<pre class="fish"><code>python3 loop.py</code></pre>
+<p><code>range(3)</code> is 0, 1, 2: it starts at 0, and stops <em>before</em> 3. <code>range(1, 6)</code> is 1, 2, 3, 4, 5.</p>
+<p>Now indent <code>print("done")</code> (<code>:3</code> Enter, <code>&gt;&gt;</code>, <code>:wq</code> Enter). How many times will <code>done</code> appear? Decide, then run it.</p>
+</section>
+<section id="a-square" class="level2">
+<h2 class="anchored" data-anchor-id="a-square">A square</h2>
+<p>A <strong>turtle</strong> is a pen you steer: forward, turn, forward.</p>
+<pre class="fish"><code>nvim square.py</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> turtle</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> turtle.Turtle()</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> side <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    t.forward(<span class="dv">100</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    t.left(<span class="dv">90</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>turtle.done()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>import turtle</code> brings in the drawing tools. <code>turtle.Turtle()</code> makes a pen. <code>forward(100)</code> walks 100 steps and draws a line. <code>left(90)</code> turns 90 degrees to the left. <code>turtle.done()</code> keeps the window open until you close it. (After <code>t.left(90)</code>, press Enter twice and Backspace once, so <code>turtle.done()</code> comes after the loop, not inside it.)</p>
+<p>Before you run it: where does the turtle end up, and which way does it face?</p>
+<pre class="fish"><code>python3 square.py</code></pre>
+<p>To check your understanding: what would the picture look like if the loop ran 3 times instead of 4? Decide before you read on.</p>
+<p>It draws three sides, a U shape, and the turtle stops one side short of where it started. The turns of 90 degrees only close the shape when there are four of them.</p>
+</section>
+<section id="a-loop-inside-a-loop" class="level2">
+<h2 class="anchored" data-anchor-id="a-loop-inside-a-loop">A loop inside a loop</h2>
+<p>A row of three squares is the square, three times, with a step to the right between them:</p>
+<pre class="fish"><code>cp square.py row.py
+nvim row.py</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> turtle</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> turtle.Turtle()</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> square <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> side <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        t.forward(<span class="dv">50</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        t.left(<span class="dv">90</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    t.penup()</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    t.forward(<span class="dv">70</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    t.pendown()</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>turtle.done()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The keys:</p>
+<ol type="1">
+<li><code>:4</code> Enter, <code>O</code>, type <code>for square in range(3):</code>, <code>Esc</code>.</li>
+<li><code>j&gt;&gt;</code>, <code>j&gt;&gt;</code>, <code>j&gt;&gt;</code>: the old loop moves inside the new one.</li>
+<li><code>:6</code> Enter, <code>cc</code>, type <code>t.forward(50)</code>, <code>Esc</code>.</li>
+<li><code>j</code>, <code>o</code>, Backspace once (the step to the right belongs to the outer loop, not the square), type the three <code>pen</code> lines, <code>Esc</code>, <code>:wq</code> Enter.</li>
+</ol>
+<p><code>penup</code> lifts the pen, so the step to the right draws nothing. How many lines does the turtle draw in all? Decide, then run it:</p>
+<pre class="fish"><code>python3 row.py</code></pre>
+</section>
+<section id="a-nonagon-its-turn-from-claude" class="level2">
+<h2 class="anchored" data-anchor-id="a-nonagon-its-turn-from-claude">A nonagon, its turn from Claude</h2>
+<p><code>angle_for</code> from lesson 2 asks Claude for the turn at each corner. Steer the turtle with it, in a copy:</p>
+<pre class="fish"><code>cp angles.py nonagon.py
+nvim nonagon.py</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> turtle</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ask(question):</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    reply <span class="op">=</span> subprocess.run(</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>        [<span class="st">"claude"</span>, <span class="st">"-p"</span>, question, <span class="st">"--tools"</span>, <span class="st">""</span>, <span class="st">"--no-session-persistence"</span>],</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>        capture_output<span class="op">=</span><span class="va">True</span>, text<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> reply.stdout.strip()</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> angle_for(shape):</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    reply <span class="op">=</span> ask(<span class="ss">f"How many degrees does a turtle turn at each corner of a </span><span class="sc">{</span>shape<span class="sc">}</span><span class="ss">? Reply with only the number."</span>)</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(reply)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> turtle.Turtle()</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>angle <span class="op">=</span> angle_for(<span class="st">"nonagon"</span>)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> side <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">9</span>):</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    t.forward(<span class="dv">60</span>)</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    t.left(angle)</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>turtle.done()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The keys:</p>
+<ol type="1">
+<li><code>:1</code> Enter, <code>o</code>, type <code>import turtle</code>, <code>Esc</code>.</li>
+<li><code>G</code>, <code>dd</code>. On the <code>angle =</code> line: <code>cc</code>, type <code>angle = angle_for("nonagon")</code>, <code>Esc</code>.</li>
+<li><code>O</code>, type <code>t = turtle.Turtle()</code>, <code>Esc</code>.</li>
+<li><code>G</code>, <code>o</code>, type the <code>for</code> loop; after <code>t.left(angle)</code>, Enter twice and Backspace once, then <code>turtle.done()</code>, <code>Esc</code>, <code>:wq</code> Enter.</li>
+</ol>
+<p>A nonagon has nine sides. What turn should Claude send back? Work it out on paper, then run it (one call to Claude):</p>
+<pre class="fish"><code>python3 nonagon.py</code></pre>
+<p>To check your understanding: if Claude had answered 45, what would the drawing look like? Decide before you read on.</p>
+<p>Nine turns of 45 make 405 degrees, more than once round, so the last side overshoots and the shape doesn’t close. The program can’t tell; the drawing can, and so can you.</p>
+<hr>
+</section>
+</section>
+<section id="add-1-to-100" class="level1">
+<h1>Add 1 to 100 (20 min session)</h1>
+<section id="the-story" class="level2">
+<h2 class="anchored" data-anchor-id="the-story">The story</h2>
+<p>In 1786, the story goes, a teacher told his class to add up every number from 1 to 100. A nine-year-old, Carl Friedrich Gauss, wrote the answer almost at once: <strong>5050</strong>.</p>
+<p><strong>How might he have done it?</strong> Spend two minutes with a pencil before reading on.</p>
+</section>
+<section id="the-slow-way-a-loop" class="level2">
+<h2 class="anchored" data-anchor-id="the-slow-way-a-loop">The slow way: a loop</h2>
+<p>A new program, so a new file (type it in yourself: typing teaches more than pasting):</p>
+<pre class="fish"><code>cd ~/course
+nvim gauss.py</code></pre>
+<p>(After <code>print(k, total)</code>, Enter and Backspace once: <code>return</code> comes after the loop, inside the function.)</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sum_to(n):</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> k</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(k, total)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sum_to(<span class="dv">100</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>total += k</code> is short for <code>total = total + k</code>: add <code>k</code> to what’s in the box. <code>sum_to(n)</code> adds up 1 to <code>n</code>: <code>total</code> starts at 0 and the loop adds each <code>k</code> in turn. This is a function with a loop inside it: the <code>for</code> block sits inside the <code>def</code> block. Work out the first three lines it prints, then run it:</p>
+<pre class="fish"><code>python3 gauss.py</code></pre>
+<p>The last two lines say <code>100 5050</code>, the loop’s last step, and <code>5050</code>, the answer <code>return</code> handed back to <code>print</code>.</p>
+<p>Now make an error on purpose: delete the spaces in front of <code>total += k</code> (<code>:4</code> Enter, <code>x</code> four times, <code>:wq</code> Enter) and run it. Read the error, guess what it means, then paste it to Claude with your guess. Put the spaces back (<code>&gt;&gt;</code>).</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why n + 1?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Change <code>range(1, n + 1)</code> to <code>range(1, n)</code>. What will the last line be? Run it. An AI makes exactly this kind of mistake, and you just learned to catch it.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="gauss-trick-checked" class="level1">
+<h1>Gauss’s trick, checked (25 min session)</h1>
+<section id="gausss-trick" class="level2">
+<h2 class="anchored" data-anchor-id="gausss-trick">Gauss’s trick</h2>
+<p>Write the sum forwards and backwards:</p>
+<pre><code>  1 +  2 +  3 + ... +  99 + 100
+100 + 99 + 98 + ... +   2 +   1</code></pre>
+<p>Each column adds up to <strong>101</strong>, and there are <strong>100</strong> columns. Two copies of the sum make 100 × 101 = 10100, so one copy is <strong>5050</strong>. For any <span class="math inline">\(n\)</span>:</p>
+<p><span class="math display">\[1 + 2 + \cdots + n = \frac{n(n+1)}{2}\]</span></p>
+<p>To check your understanding, explain it to Claude in your own words, without the picture, and let it look for the hole. (Does your explanation work when <span class="math inline">\(n\)</span> is odd?)</p>
+</section>
+<section id="a-check-inside-the-loop" class="level2">
+<h2 class="anchored" data-anchor-id="a-check-inside-the-loop">A check inside the loop</h2>
+<p>Lesson 2’s <code>assert</code> checked a function once, from outside. Put one inside the loop, in a copy of <code>gauss.py</code>, and it checks the formula at every step:</p>
+<pre class="fish"><code>cp gauss.py invariant.py
+nvim invariant.py</code></pre>
+<p>Replace <code>print(k, total)</code> with the <code>assert</code> (<code>:5</code> Enter, <code>cc</code>, type it, <code>Esc</code>, <code>:wq</code> Enter):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sum_to(n):</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> k</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> <span class="dv">2</span> <span class="op">*</span> total <span class="op">==</span> k <span class="op">*</span> (k <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sum_to(<span class="dv">100</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After each step, <code>total</code> is <span class="math inline">\(1 + \cdots + k\)</span>, so the <code>assert</code> asks whether twice that is <span class="math inline">\(k(k+1)\)</span>: Gauss’s formula, with no dividing. What should it print? Run it:</p>
+<pre class="fish"><code>python3 invariant.py</code></pre>
+<p>It prints <code>5050</code>: no step failed.</p>
+<p>Now break the loop on purpose: change <code>total += k</code> to <code>total += k + 1</code>. At which <code>k</code> will the <code>assert</code> stop it? Then change it back.</p>
+<hr>
+</section>
+</section>
+<section id="a-thousand-checks-then-a-proof" class="level1">
+<h1>A thousand checks, then a proof (25 min session)</h1>
+<section id="check-lots-of-cases" class="level2">
+<h2 class="anchored" data-anchor-id="check-lots-of-cases">Check lots of cases</h2>
+<p><code>invariant.py</code> only checks up to 100. <code>sum_to</code> is a function, so it can run for any <code>n</code>. Copy <code>invariant.py</code> once more:</p>
+<pre class="fish"><code>cp invariant.py check.py
+nvim check.py</code></pre>
+<p>Replace the last line, <code>print(sum_to(100))</code>, with a loop over many <code>n</code> (<code>G</code>, <code>cc</code>, type the <code>for</code> line, Enter, the <code>assert</code> line, Enter, Backspace once, so <code>print</code> comes after the loop, not inside it, then the <code>print</code> line, <code>Esc</code>, <code>:wq</code> Enter):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sum_to(n):</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> k</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> <span class="dv">2</span> <span class="op">*</span> total <span class="op">==</span> k <span class="op">*</span> (k <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="dv">2</span> <span class="op">*</span> sum_to(n) <span class="op">==</span> n <span class="op">*</span> (n <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"all 1000 agree"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The function is unchanged. The new loop asks, for every <code>n</code> from 0 to 999, whether the loop and the formula agree. Run it:</p>
+<pre class="fish"><code>python3 check.py</code></pre>
+<p>It prints <code>all 1000 agree</code>. Is the formula now true for <em>every</em> number? Decide before you read on.</p>
+<p>No.&nbsp;A thousand examples is still just examples. Mathematicians have found patterns that held for millions of cases and then broke.</p>
+</section>
+<section id="why-it-can-never-fail" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-can-never-fail">Why it can never fail</h2>
+<p>A claim that stays true after every round is a <strong>loop invariant</strong>, like the <code>assert</code> in <code>invariant.py</code>. Now the big question: if the <code>assert</code> passed in one round, why <em>must</em> it pass in the next? (What does one round add to <code>total</code>?) Decide before you read on.</p>
+<p>Say it passed in the round for <span class="math inline">\(k - 1\)</span>:</p>
+<p><span class="math display">\[2 \cdot \text{total} = (k-1)k\]</span></p>
+<p>The next round, for <span class="math inline">\(k\)</span>, adds <span class="math inline">\(k\)</span>, so <span class="math inline">\(2 \cdot \text{total}\)</span> grows by <span class="math inline">\(2k\)</span>:</p>
+<p><span class="math display">\[(k-1)k + 2k = k(k+1)\]</span></p>
+<p>which is exactly what the <code>assert</code> checks. It passes in the first round, and each passing round makes the next one pass, so it can never fail, however far the loop runs.</p>
+<p>That’s no longer a check. It’s a proof for every <span class="math inline">\(n\)</span>, and it’s the method from maths class: <strong>induction</strong>. The first round is the first domino, and each round knocks over the next.</p>
+<p><strong>Write this proof on paper, in your own words.</strong> Later, a program called Lean checks it.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Try it yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Add up the odd numbers 1 + 3 + 5 + … and print the running total for the first 10. What pattern do you see? <em>Why</em> would it hold? (Try drawing it with dots.)</li>
+<li>Ask Claude: <em>“Write a short Python function that adds up 1 to n, with one hidden bug. Don’t tell me where.”</em> Find the bug by reasoning first, then prove it with a check.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="on-paper" class="level2">
+<h2 class="anchored" data-anchor-id="on-paper">On paper</h2>
+<p>Answer without running it, then check:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>):</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(i, j)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>How many lines does it print, and what is the last one?</p>
+</section>
+<section id="what-we-did" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-did">What we did</h2>
+<ul>
+<li>Made programs choose, with <code>if</code>, <code>elif</code> and <code>else</code>, and tested every branch.</li>
+<li>Repeated with <code>for</code>, drew with a loop inside a loop, and steered the turtle with Claude’s angle.</li>
+<li>Added 1 to 100 with a loop and with Gauss’s trick.</li>
+<li>Checked a thousand cases, and saw why that isn’t a proof.</li>
+<li>Put a check inside the loop, and saw why it can never fail: induction.</li>
+</ul>
+<p>The computer did the adding. You did the reasoning.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nealcnotes\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../posts/lesson2-functions.html" class="pagination-link" aria-label="Lesson 2: functions, recipes with names">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Lesson 2: functions, recipes with names</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../posts/moneymath-how-long.html" class="pagination-link" aria-label="Lesson 1.5 (draft): How long will the money last?">
+        <span class="nav-page-text">Lesson 1.5 (draft): How long will the money last?</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="../archive/">Archive</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>videojs(video_shortcode_videojs_video1);</script>
+
+
+
+
+</body></html>
