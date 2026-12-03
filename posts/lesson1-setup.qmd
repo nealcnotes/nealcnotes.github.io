@@ -67,7 +67,7 @@ A **terminal** is a window where you talk to it in words.
 We'll use **Linux**, running inside Windows
 (that's **WSL**, Windows Subsystem for Linux).
 
-0. shrink this browser window to about half the page
+0. Shrink this browser window to about half the page
 1. Click the 4 blue square logo which is called Start and type **PowerShell**.
 2. Right-click **Windows PowerShell**,
    choose **Run as administrator**, and click Yes.
@@ -79,7 +79,7 @@ wsl --install ubuntu
 
 When it says so, **restart the computer**.
 When the computer comes back up, again click the
-windows button, and run Ubuntu, or if its not there,
+windows button, and run Ubuntu, or if it's not there,
 terminal, then wsl.
 A window called **Ubuntu** (our kind of Linux) then opens
 and asks you to make up a **username**
@@ -101,7 +101,7 @@ the computer waiting for you.
 
 Linux has directories, which are also called folders.
 When you work with Linux, you're in a working directory,
-and you can have Linux print your working direcoty
+and you can have Linux print your working directory:
 
 ```bash
 pwd
@@ -111,15 +111,15 @@ pwd
 your **home folder**, written as a **path**
 (folders inside folders, separated by `/`).
 
-to list whats in the folder, type
+To list what's in the folder, type:
 
 ```bash
 ls
 ```
 
-you'll see a lot of files there. however you'll want to keep
+You'll see a lot of files there. However, you'll want to keep
 your files for this course organized, so you'll make
-a directory, 
+a directory:
 
 ```bash
 mkdir course
@@ -131,7 +131,7 @@ Before the last line, guess what `pwd` will print now.
 (`mkdir` makes a folder, `cd` goes into one,
 `cd ..` goes up a level.)
 
-## (prob do later when its needed) Stop the password questions
+## Stop the password questions
 
 Commands starting with `sudo` run as the administrator,
 and Linux asks for your password each time.

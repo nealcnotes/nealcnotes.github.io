@@ -324,9 +324,9 @@ The program can't tell; the drawing can, and so can you.
 
 ## The story
 
-Around 1785, the story goes,
+In 1786, the story goes,
 a teacher told his class to add up every number from 1 to 100.
-A ten-year-old, Carl Friedrich Gauss,
+A nine-year-old, Carl Friedrich Gauss,
 wrote the answer almost at once: **5050**.
 
 **How might he have done it?**
